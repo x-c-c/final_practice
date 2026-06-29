@@ -1,0 +1,23 @@
+Ручная сборка (g++)
+bash
+g++ -std=c++17 -o server \
+    main.cpp \
+    Server.cpp \
+    ServerCrypto.cpp \
+    ClientSession.cpp \
+    HandshakeManager.cpp \
+    PacketReader.cpp \
+    magma_core.cpp \
+    ProtocolSerializer.cpp \
+    -lgmp -lgcrypt -lpthread
+
+По умолчанию сервер слушает порт 55550. Можно указать другой порт аргументом командной строки.
+
+bash
+./server            # порт 55550
+./server 55555      # порт 55555
+
+При успешном запуске вы увидите:
+
+text
+Server started on port 55550
